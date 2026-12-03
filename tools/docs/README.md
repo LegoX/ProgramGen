@@ -88,9 +88,10 @@ Keep the `project-intro` block around the descriptive paragraph of the READMEs.
 The landing page is laid out by `home.py`, with its own bilingual copy in `home.json`
 and its styles in `home.css`, which only the two landing pages load. Its sections are
 the hero with a figure of both modes, Why ProgramGen, the mode choice, certification,
-the quickstart and next steps. The four advantages, the three rows of the mode table,
+the quickstart, next steps and the citation. The four advantages, the three rows of the mode table,
 the first command, the success output and the example tasks are read from the READMEs
 and `docs/previews.json`; the minimum requirements are read from the policy code.
+The BibTeX entry and the paper link come from the citation section of the READMEs.
 The landing page does not name related benchmarks. The accent colour is the rust of
 the LegoX mark (`#B3431F`) on white and neutral greys; Forward uses blue.
 
@@ -129,7 +130,7 @@ Guide paragraphs use a narrower reading measure than code and tables. The mobile
 directory shows the current chapter. Instructions have a local contents list and an
 optional full-height view; their original downloads remain unchanged. The hero
 heading is the slogan, which is the paper title without its "ProgramGen:" prefix, on two
-lines on wide screens, broken before "for Agents" as in the paper; it flows on small ones. The page metadata uses "ProgramGen" and the
+lines on wide screens, broken before "for Long-Horizon" as in the paper; it flows on small ones. The page metadata uses "ProgramGen" and the
 same title.
 
 Install the optional development dependencies for real-browser regression:

@@ -1,11 +1,11 @@
 [project]
 name = "programgen"
 version = "0.1.0"
-description = "Scalable Environment Construction for Agents That Develop Software from Scratch"
+description = "Scalable Environment Construction for Long-Horizon Coding Agents"
 readme = { content-type = "text/markdown", text = """
 # ProgramGen
 
-Scalable Environment Construction for Agents That Develop Software from Scratch
+Scalable Environment Construction for Long-Horizon Coding Agents
 
 ProgramGen builds long-horizon coding tasks from real repositories for agentic training and evaluation. Certified tasks include instructions, a ready-to-run container environment, hidden tests and a grader that checks the agent's implementation.
 

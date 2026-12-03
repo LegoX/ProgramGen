@@ -206,11 +206,11 @@ def test_historical_preview_cannot_claim_the_new_runtime_policy(docs_source):
 
 def test_slogan_and_package_description_cannot_drift(docs_source):
     path=docs_source/'README.md'
-    path.write_text(path.read_text().replace('Scalable Environment Construction for Agents That Develop Software from Scratch', 'Unconfirmed slogan.',1))
+    path.write_text(path.read_text().replace('Scalable Environment Construction for Long-Horizon Coding Agents', 'Unconfirmed slogan.',1))
     assert any('slogan' in error for error in generated_errors(docs_source))
     assert generated_errors(docs_source,write=True)==[]
     path=docs_source/'pyproject.toml'
-    path.write_text(path.read_text().replace('Scalable Environment Construction for Agents That Develop Software from Scratch', 'Old package description.',1))
+    path.write_text(path.read_text().replace('Scalable Environment Construction for Long-Horizon Coding Agents', 'Old package description.',1))
     assert 'Package description differs from the confirmed slogan' in generated_errors(docs_source)
 
 def test_task_and_capability_concurrency_are_documented_separately():

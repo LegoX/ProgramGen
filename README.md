@@ -5,7 +5,7 @@
 # ProgramGen
 
 <!-- generated:slogan -->
-**Scalable Environment Construction for Agents That Develop Software from Scratch**
+**Scalable Environment Construction for Long-Horizon Coding Agents**
 <!-- endgenerated:slogan -->
 
 [Paper](https://arxiv.org/abs/2612.03336) · [Get started](#quickstart) · [Example tasks](#example-tasks) · [Documentation](https://programgen-public-docs.pages.dev/) · [简体中文](README.zh-CN.md)

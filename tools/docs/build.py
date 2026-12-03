@@ -194,8 +194,11 @@ def landing(md, repo, language, mapping, guide):
     mode_rows = {mode: [(labels[key], md.renderInline(table[labels[key]][column].strip()))
                         for key in ("mode_goal_row", "mode_context_row", "mode_input_row")]
                  for column, mode in enumerate(("reverse", "forward"))}
+    bibtex = re.search(r'```bibtex\n(.*?)\n```', blocks["citation"][1], re.S).group(1)
+    paper_url = re.search(r'(?m)^\s*url=\{(https://[^}]+)\}', bibtex).group(1)
     return home.render(language, labels, title, policy_facts(repo), cases,
-                       first_command(md, quickstart), json.loads(success.group(1)), advantages, mode_rows)
+                       first_command(md, quickstart), json.loads(success.group(1)), advantages, mode_rows,
+                       bibtex, paper_url)
 
 
 def shell(body, headings, language, is_guide, search, switches, anchor_aliases, require_login=False, mark_url='/assets/mark.svg', icon_url='/assets/favicon.png'):

@@ -1,7 +1,7 @@
 # ProgramGen user guide
 
 <!-- generated:slogan -->
-**Scalable Environment Construction for Agents That Develop Software from Scratch**
+**Scalable Environment Construction for Long-Horizon Coding Agents**
 <!-- endgenerated:slogan -->
 
 [简体中文](zh-CN.md) · [Project overview](../README.md) · [Website](https://programgen-public-docs.pages.dev/guide/)

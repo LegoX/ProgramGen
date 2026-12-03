@@ -144,6 +144,11 @@
       "kicker": "Next",
       "title": "Put the tasks to work",
       "files": "Configurations and example input"
+    },
+    "cite": {
+      "kicker": "Citation",
+      "title": "Cite ProgramGen",
+      "paper": "Read the paper"
     }
   },
   "zh-CN": {
@@ -291,6 +296,11 @@
       "kicker": "下一步",
       "title": "把任务用起来",
       "files": "配置文件与示例输入"
+    },
+    "cite": {
+      "kicker": "引用",
+      "title": "引用 ProgramGen",
+      "paper": "阅读论文"
     }
   }
 }

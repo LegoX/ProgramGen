@@ -56,7 +56,7 @@ def highlight(record):
     return "{\n" + ",\n".join(lines) + "\n}"
 
 
-def render(language, labels, title, facts, cases, command, success, advantages, mode_rows):
+def render(language, labels, title, facts, cases, command, success, advantages, mode_rows, bibtex, paper_url):
     copy = COPY[language]
     link = lambda key: labels["url"] + "#" + key
     forward, reverse = cases["forward"], cases["reverse"]
@@ -71,7 +71,7 @@ def render(language, labels, title, facts, cases, command, success, advantages, 
     hero = f'''<section class="hp-hero"><div class="hp-wrap">
 <h1>{title}</h1>
 <p class="hp-lead">{esc(copy["lead"])}</p>
-<div class="hp-actions"><a class="hp-btn primary" href="{link("your-first-task")}">{esc(labels["start"])}{icon("arrow")}</a><a class="hp-btn" href="#modes">{esc(copy["cta_how"])}</a></div>
+<div class="hp-actions"><a class="hp-btn primary" href="{link("your-first-task")}">{esc(labels["start"])}{icon("arrow")}</a><a class="hp-btn" href="#modes">{esc(copy["cta_how"])}</a><a class="hp-btn" href="{esc(paper_url)}">{esc(copy["cite"]["paper"])}{icon("arrow")}</a></div>
 <figure class="hp-plate" aria-label="{esc(figure["aria"])}">
 <div class="hp-fork">
 <div class="hp-src"><header>{icon("commit")}<b>{esc(figure["repo_title"])}</b><span>{esc(figure["repo_note"])}</span></header>{items(figure["repo_rows"])}</div>
@@ -144,4 +144,9 @@ def render(language, labels, title, facts, cases, command, success, advantages, 
 <div class="hp-batch"><p><b>{esc(labels["batch"])}</b>{esc(labels["batch_note"])}</p><a class="hp-more" href="{link("batch-generation")}">{esc(labels["batch_link"])}{icon("arrow")}</a></div></div>
 </div></section>'''
 
-    return f'<main id="main-content" class="hp">\n{hero}\n{why_html}\n{modes_html}\n{cert_html}\n{quick_html}\n{next_html}\n</main>'
+    cite = copy["cite"]
+    cite_html = f'''<section class="hp-section hp-band" id="citation"><div class="hp-wrap">{head(6, cite)}
+<div class="hp-term hp-cite"><pre><code class="language-bibtex">{esc(bibtex)}</code></pre></div>
+<a class="hp-more" href="{esc(paper_url)}">{esc(cite["paper"])}{icon("arrow")}</a></div></section>'''
+
+    return f'<main id="main-content" class="hp">\n{hero}\n{why_html}\n{modes_html}\n{cert_html}\n{quick_html}\n{next_html}\n{cite_html}\n</main>'
