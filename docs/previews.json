@@ -1,0 +1,98 @@
+{
+  "schema_version": 4,
+  "cases": [
+    {
+      "id": "reverse-example",
+      "mode": "reverse",
+      "mode_label": "Reverse mode",
+      "benchmark": "ProgramBench",
+      "repo": "1password/typeshare",
+      "commit": "7d3189c9cbca0003ee69b0ef22dd08a7b1f0deb5",
+      "description": {
+        "en": "Rebuild the typeshare CLI by reading its documentation and querying an isolated reference service. Submit an implementation built by compile.sh; hidden tests check the resulting behavior.",
+        "zh-CN": "让 agent 阅读文档、查询隔离参考服务，从零重建 typeshare CLI。提交由 compile.sh 构建的实现，由隐藏测试检查行为。"
+      },
+      "instruction_excerpt": "Rebuild the observable behavior\nof the reference command-line program from scratch.\n\nCreate a clean implementation in `/workspace`. Any implementation language is\nacceptable if it matches the reference behavior and can be built and run using\nthe offline task environment.",
+      "instruction_sha256": "549905d1c7c4ce49c54811ca9fcde2a17c15685cfc1510db4bd2097f11dc6eb4",
+      "directory": "1password__typeshare.7d3189c/\n  instruction.md\n  task.toml\n  environment/\n  tests/test.sh\n  solution/",
+      "test_count": 262,
+      "category_count": 10,
+      "spec_words": null,
+      "certified": true,
+      "controls": {
+        "oracle-parity": 1.0,
+        "gold": 1.0,
+        "rerun": 1.0,
+        "dummy": 0.0,
+        "copied-reference": 0.0
+      },
+      "certificate_sha256": "e8882ce3a48ab331d955161911601be9e45c060ef0618ad2ddca55253b584b27",
+      "origin": "current-produce",
+      "note": {
+        "en": "Instruction preview uses the exporter template. Certification records apply to the archived task instruction and task settings.",
+        "zh-CN": "任务说明展示导出模板；认证记录对应归档的任务说明与任务配置。"
+      },
+      "instruction_file": "previews/reverse/instruction.md",
+      "task_config_file": "previews/reverse/task.toml",
+      "task_config_sha256": "a2d4aa4da4c17dd29cfe4fb1b509accb5fabc64e537b6cca2aeb815b7774ae0b",
+      "programgen_version": "0.3.3",
+      "certified_on": "2026-11-11",
+      "certification_policy": "programgen.production.v3-native-isolation",
+      "behavior_example": {
+        "en": "Turn annotated Rust data structures into type declarations for other languages, preserving the documented command-line behavior. In Harbor, /reference/executable is a service client; the real reference binary stays outside the agent container.",
+        "zh-CN": "把带类型标注的 Rust 数据结构转换为其他语言的类型声明，并保持文档描述的 CLI 行为。Harbor 中 /reference/executable 是服务客户端，真实参考二进制位于 agent 容器之外。"
+      },
+      "readme_goal": {
+        "en": "Rebuild the typeshare CLI: query a black-box reference and generate matching type declarations from Rust input.",
+        "zh-CN": "查询黑盒参考，从零重建 typeshare CLI，将 Rust 类型转换为其他语言的类型声明。"
+      },
+      "instruction_kind": "template",
+      "certified_instruction_file": "previews/reverse/certified-instruction.md",
+      "certified_instruction_sha256": "db9f6d8b385005ce50815cb376496ad1b3193b3362347880ae9a90ff5efd6d69"
+    },
+    {
+      "id": "forward-example",
+      "mode": "forward",
+      "mode_label": "Forward mode",
+      "benchmark": "NL2Repo",
+      "repo": "pallets/itsdangerous",
+      "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "description": {
+        "en": "Rebuild the ItsDangerous signing library from its specification and public skeleton, preserving the public Python API and passing hidden repository tests.",
+        "zh-CN": "让 agent 根据规格和公开骨架，从零重建 ItsDangerous 签名库，保持 Python 公开 API 兼容，并通过隐藏仓库测试。"
+      },
+      "instruction_excerpt": "Re-implement this repository from scratch so that the original test suite passes.",
+      "instruction_sha256": "09676c65660eb937d40dd930677b758a893ecf9e705ce09121fdc0302a6158d4",
+      "directory": "pallets__itsdangerous.672971d/\n  instruction.md\n  task.toml\n  environment/\n  tests/test.sh\n  solution/",
+      "test_count": 297,
+      "category_count": 0,
+      "spec_words": 11569,
+      "certified": true,
+      "controls": {
+        "gold": 1.0,
+        "rerun": 1.0,
+        "dummy": 0.0
+      },
+      "certificate_sha256": "b29567c2da8e87fcfd9ea57cb30c5e2e85d40dc6467b1c2a6e4b7e10833dde76",
+      "origin": "current-produce",
+      "note": {
+        "en": "Generated from an installed 0.3.3 wheel and fully certified on 2026-11-11. Original task files are preserved byte for byte.",
+        "zh-CN": "由安装后的 0.3.3 wheel 新生成，并于 2026-11-11 完整认证。任务原文件按原字节保留。"
+      },
+      "instruction_file": "previews/forward/instruction.md",
+      "task_config_file": "previews/forward/task.toml",
+      "task_config_sha256": "2ccd1192ed494696031778fa45e9ab3ceef9926ebdd6122570b739f3fe14de09",
+      "programgen_version": "0.3.3",
+      "certified_on": "2026-11-11",
+      "certification_policy": "programgen.production.v3-native-isolation",
+      "behavior_example": {
+        "en": "Signing and verifying data should recover the original value; tampered values should be rejected. Reconstruct signing, serialization and expiry behavior with compatible Python APIs.",
+        "zh-CN": "签名数据经验证后应恢复原值，篡改后的值应被拒绝；实现签名、序列化、过期校验等行为，保持 Python API 兼容。"
+      },
+      "readme_goal": {
+        "en": "Rebuild ItsDangerous from its specification, preserving signing, verification and serialization APIs.",
+        "zh-CN": "根据规格从零重建 ItsDangerous，保持签名、验签和序列化 API 兼容。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+graft src
+include configs/forward.toml configs/reverse.toml
+graft examples
+graft tools/docs
+graft tools/images
+include tools/collect_candidates.py
+graft tests
+graft docs
+include LICENSE README.md README.zh-CN.md CONTRIBUTING.md .gitignore .gitattributes
+global-exclude *.py[cod] __pycache__ .DS_Store
+
+prune configs/.local
+global-exclude github-token.txt gh_tokens.txt llm-api.txt
+
+include tools/build_starter.py tools/tested-constraints.txt
+include tools/harbor_adapter.py
+
+include tools/check_release.py
+include tools/harbor-http-timeout.patch

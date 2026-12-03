@@ -1,0 +1,89 @@
+[project]
+name = "programgen"
+version = "0.1.0"
+description = "Scalable Environment Construction for Agents That Develop Software from Scratch"
+readme = { content-type = "text/markdown", text = """
+# ProgramGen
+
+Scalable Environment Construction for Agents That Develop Software from Scratch
+
+ProgramGen builds long-horizon coding tasks from real repositories for agentic training and evaluation. Certified tasks include instructions, a ready-to-run container environment, hidden tests and a grader that checks the agent's implementation.
+
+- **Reverse mode:** recreate a program's behavior using documentation and a black-box reference interface. The reference must be a supported Linux/x86_64 native ELF executable, and the Docker host needs Landlock ABI 3+. Interpreted entrypoints cannot be promoted.
+- **Forward mode:** rebuild a repository from its specification and public skeleton.
+- **search**, **create**, **produce:** discover inputs, build a task, and generate concurrent batches with resume.
+
+Start with the [source quickstart](https://github.com/LegoX/ProgramGen#quickstart).
+Task generation also requires Linux/x86_64, Python 3.11+, Git, Docker + bubblewrap, and an Anthropic Messages-compatible model service.
+
+[User guide](https://github.com/LegoX/ProgramGen/blob/main/docs/en.md) ·
+[Documentation website](https://programgen-public-docs.pages.dev/) ·
+[Source](https://github.com/LegoX/ProgramGen)
+""" }
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["coding-agents", "task-generation", "reinforcement-learning", "software-engineering"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "packaging>=23",
+    "PyYAML>=6",
+    "huggingface-hub>=1.0",
+    "pillow",
+    "pytest",
+]
+
+[project.scripts]
+programgen = "programgen.cli:main"
+
+[project.optional-dependencies]
+sdk = ["claude-agent-sdk>=0.2.179,<0.3"]
+dev = ["pytest>=8.4", "pytest-subtests>=0.14", "coverage>=7", "build>=1.2", "wheel>=0.45", "pip>=23", "setuptools>=68"]
+docs = ["markdown-it-py==3.0.0"]
+docs-test = ["markdown-it-py==3.0.0", "playwright>=1.48,<2"]
+
+[project.urls]
+Repository = "https://github.com/LegoX/ProgramGen"
+Documentation = "https://programgen-public-docs.pages.dev"
+Issues = "https://github.com/LegoX/ProgramGen/issues"
+
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+# Keep the installed package name while storing its contents directly in src/.
+[tool.setuptools]
+include-package-data = false
+py-modules = []
+packages = [
+    "programgen",
+    "programgen.agent",
+    "programgen.artifacts",
+    "programgen.execution",
+    "programgen.inventory",
+    "programgen.modes",
+    "programgen.modes.reverse",
+    "programgen.modes.forward",
+    "programgen.resources",
+    "programgen.verification",
+]
+
+[tool.setuptools.package-dir]
+programgen = "src"
+
+[tool.setuptools.package-data]
+"programgen.resources" = ["prompts/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+norecursedirs = [".programgen", "tasks"]

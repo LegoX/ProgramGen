@@ -1,0 +1,55 @@
+version = "1.1"
+
+[task]
+name = "programgen/1password__typeshare.7d3189c"
+description = "Program-gen cleanroom program reconstruction task: 1password/typeshare"
+authors = []
+keywords = [ "programgen", "programbench", "rust", "cargo",]
+
+[metadata]
+benchmark = "Program-gen"
+programgen_schema_version = "programgen.programbench_native.v1"
+programgen_scoring_schema_version = "programgen.native-harbor-scoring.v3"
+programgen_grader_sha256 = "bc1348f78f46c004b01e240c440b7cebf218a2063d0e789c52644836515b2a2b"
+programgen_instance_id = "1password__typeshare.7d3189c"
+repository = "https://github.com/1password/typeshare.git"
+repository_owner = "1password"
+repository_name = "typeshare"
+commit = "7d3189c9cbca0003ee69b0ef22dd08a7b1f0deb5"
+requested_ref = "7d3189c9cbca0003ee69b0ef22dd08a7b1f0deb5"
+language = "rust"
+programbench_language = "rust"
+build_system = "cargo"
+programgen_mode = "reverse"
+reference_binary_name = "typeshare"
+reference_sha256 = "3c478fd3bc6178072af38e156dc6bf4c3a6a947787bccc7e3709a40cfb9276dc"
+reference_source = "built"
+test_count = 262
+branch_count = 10
+coverage_categories = [ "filesystem_errors", "format_conversion_kotlin", "format_conversion_scala", "format_conversion_swift", "format_conversion_typescript", "help_version", "input_traversal", "invalid_arguments", "output_folder_and_config", "stdout_stderr",]
+recommended_for_training = true
+test_generation_source = "claude-code-sdk"
+programgen_reference_oracle = true
+
+[agent]
+timeout_sec = 21600.0
+user = "agent"
+
+[verifier]
+timeout_sec = 3600.0
+user = "root"
+
+[environment]
+build_timeout_sec = 1200.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+gpus = 0
+allow_internet = false
+
+[environment.reference_oracle]
+enabled = true
+kind = "programgen"
+socket = "/run/programgen-reference-oracle/oracle.sock"
+executable = "/opt/programgen-oracle/executable"
+timeout_sec = 60.0

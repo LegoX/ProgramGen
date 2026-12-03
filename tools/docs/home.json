@@ -1,0 +1,296 @@
+{
+  "en": {
+    "lead": "ProgramGen turns a real repository into a coding task that an agent must build from the ground up. Every task comes with an executable environment and a hidden grader, and is certified before it is accepted.",
+    "cta_how": "See how it works",
+    "figure": {
+      "aria": "A real repository at a fixed commit becomes a Reverse task or a Forward task. In each, part of the material goes to the agent and the rest stays hidden for grading.",
+      "repo_title": "A real repository",
+      "repo_note": "fixed at one commit",
+      "repo_rows": [
+        "Working code",
+        "Test suite",
+        "Documentation"
+      ],
+      "gets": "The agent gets",
+      "hidden": "Hidden for grading",
+      "reverse": {
+        "title": "Rebuild a program from its behavior",
+        "gets": [
+          "Usage documentation",
+          "Black-box reference to query"
+        ],
+        "hidden": [
+          "Generated behavior tests",
+          "The real executable"
+        ]
+      },
+      "forward": {
+        "title": "Rebuild a repository from its specification",
+        "gets": [
+          "Specification",
+          "Project skeleton"
+        ],
+        "hidden": [
+          "The repository's tests",
+          "The original implementation"
+        ]
+      },
+      "caption": "One repository, two kinds of task. Every certified task comes with an executable environment and a hidden grader."
+    },
+    "why": {
+      "kicker": "Design goals"
+    },
+    "modes": {
+      "kicker": "Task modes",
+      "intro": "Both modes start from a working repository. They differ in what the agent is given to work from.",
+      "example": "Example task",
+      "more": "Compare modes and supported inputs",
+      "reverse": {
+        "title": "Rebuild a program from its behavior",
+        "meta": "{tests} tests · {categories} behavior categories",
+        "graded": "Generated behavior tests, each validated against the real program."
+      },
+      "forward": {
+        "title": "Rebuild a repository from its specification",
+        "meta": "{tests} tests · {words}-word specification",
+        "graded": "The repository's own tests, hidden until grading."
+      },
+      "graded": "Hidden tests"
+    },
+    "cert": {
+      "kicker": "Certification",
+      "title": "A task counts only after its grader is tested",
+      "intro": "Before a task is accepted, ProgramGen scores a correct answer and known wrong answers with the task's own grader.",
+      "steps": [
+        [
+          "Select the source",
+          "A repository at a full commit SHA, from search or a candidate file."
+        ],
+        [
+          "Build and measure",
+          "Build its environment, then run the reference program or the repository's tests."
+        ],
+        [
+          "Write the task",
+          "Generate the behavior tests or the specification, and review them."
+        ],
+        [
+          "Verify the grader",
+          "Score the reference twice, and wrong answers, with the task's own grader."
+        ],
+        [
+          "Accept",
+          "Save the certified task and record it in `promoted.jsonl`."
+        ]
+      ],
+      "loop": "A failed check sends the task back for repair, within a fixed number of attempts. A rejected candidate keeps its reason and work state, and the requirements stay the same.",
+      "controls": [
+        [
+          "The reference passes",
+          "The original program or implementation is graded twice in the final environment. It must earn the full score in Reverse and at least 0.90 in Forward."
+        ],
+        [
+          "Wrong answers fail",
+          "Simple incorrect programs and an empty implementation must score lower. An unchanged copy of the reference program is rejected."
+        ],
+        [
+          "The answer stays out of reach",
+          "Isolation checks look for hidden files, Git objects and installed copies of the original implementation."
+        ]
+      ],
+      "gates_label": "Minimum requirements",
+      "gates": {
+        "reverse": [
+          "≥ {reverse_min_tests} scored tests",
+          "{reverse_min_categories} behavior categories",
+          "{reverse_dummy_controls} incorrect programs as controls"
+        ],
+        "forward": [
+          "≥ {forward_min_tests} repository tests",
+          "≥ {forward_pass_pct}% pass on the original",
+          "specification ≥ {forward_min_words} words"
+        ]
+      },
+      "more": "Read the quality requirements and their limits"
+    },
+    "quick": {
+      "kicker": "Quickstart",
+      "title": "Generate your first task",
+      "intro": "Start with the fixed Forward/Python example. Generation uses model calls and container builds, so allow tens of minutes or longer.",
+      "steps": [
+        [
+          "Prepare the machine",
+          "Linux/x86_64 with Python 3.11+, Git, Docker with Compose and bubblewrap.",
+          "Prepare your environment",
+          "1-prepare-the-machine"
+        ],
+        [
+          "Connect a model",
+          "Any service that supports Anthropic Messages with tool calls. Set the endpoint, the model name and your API key.",
+          "Configure the model",
+          "3-configure-the-model"
+        ],
+        [
+          "Generate and inspect",
+          "Run the two commands. A successful run prints the task path and `certified: true`.",
+          "Read the output",
+          "inspect-your-first-task"
+        ]
+      ],
+      "cwd": "programgen-work/",
+      "printed": "printed after a successful run"
+    },
+    "next": {
+      "kicker": "Next",
+      "title": "Put the tasks to work",
+      "files": "Configurations and example input"
+    }
+  },
+  "zh-CN": {
+    "lead": "ProgramGen 把真实的代码仓库变成编程任务，让 agent 从零写出整个项目。每个任务都自带可运行的环境和隐藏的评分器，通过认证后才会收录。",
+    "cta_how": "了解工作原理",
+    "figure": {
+      "aria": "同一个固定版本的真实仓库，可以生成 Reverse 任务，也可以生成 Forward 任务。两种任务都只让 agent 看到一部分材料，其余材料不公开，仅供评分。",
+      "repo_title": "真实仓库",
+      "repo_note": "固定在某个 commit",
+      "repo_rows": [
+        "能跑通的代码",
+        "测试",
+        "文档"
+      ],
+      "gets": "agent 可见",
+      "hidden": "agent 不可见，仅供评分",
+      "reverse": {
+        "title": "观察行为，重写程序",
+        "gets": [
+          "使用文档",
+          "可以调用的黑盒参考程序"
+        ],
+        "hidden": [
+          "自动生成的行为测试",
+          "真正的可执行文件"
+        ]
+      },
+      "forward": {
+        "title": "阅读规格，重建仓库",
+        "gets": [
+          "规格说明",
+          "项目骨架"
+        ],
+        "hidden": [
+          "仓库自带的测试",
+          "原始实现"
+        ]
+      },
+      "caption": "一个仓库，两种任务。凡是通过认证的任务，都带有可运行的环境和隐藏的评分器。"
+    },
+    "why": {
+      "kicker": "设计目标"
+    },
+    "modes": {
+      "kicker": "任务模式",
+      "intro": "两种模式都从一个能跑通的仓库出发，区别只在于交给 agent 的材料。",
+      "example": "示例任务",
+      "more": "对比两种模式及其支持的输入",
+      "reverse": {
+        "title": "观察行为，重写程序",
+        "meta": "{tests} 项测试 · 覆盖 {categories} 类行为",
+        "graded": "自动生成的行为测试，每一条都在原程序上验证过。"
+      },
+      "forward": {
+        "title": "阅读规格，重建仓库",
+        "meta": "{tests} 项测试 · 规格说明共 {words} 词",
+        "graded": "仓库自带的测试，对 agent 全程隐藏。"
+      },
+      "graded": "隐藏测试"
+    },
+    "cert": {
+      "kicker": "认证",
+      "title": "评分器靠得住，任务才算数",
+      "intro": "任务入库前，先考评分器：用它给正确答案和已知的错误答案各打一次分。",
+      "steps": [
+        [
+          "选定仓库",
+          "从搜索结果或候选文件中选出仓库，并锁定完整的 commit SHA。"
+        ],
+        [
+          "构建并实测",
+          "先把环境搭起来，再实际跑一遍参考程序或仓库测试。"
+        ],
+        [
+          "编写任务",
+          "生成行为测试或规格说明，再逐项审查。"
+        ],
+        [
+          "检验评分器",
+          "用任务自带的评分器给参考实现打两次分，再给错误答案打分。"
+        ],
+        [
+          "入库",
+          "通过认证的任务会被保存，并记入 `promoted.jsonl`。"
+        ]
+      ],
+      "loop": "没通过检查的任务会退回修复，但修复次数有上限；最终被淘汰的候选会留下原因和现场，质量标准不会因此放宽。",
+      "controls": [
+        [
+          "参考实现必须通过",
+          "原程序（或原始实现）要在最终环境里评两次分：Reverse 必须满分，Forward 不能低于 0.90。"
+        ],
+        [
+          "错误答案必须被判错",
+          "简单的错误程序和空实现，得分必须更低；原封不动照搬参考程序，同样不合格。"
+        ],
+        [
+          "答案藏得住",
+          "隔离检查会逐一排查：有没有隐藏文件、残留的 Git 对象，环境里是否装着原始实现的副本。"
+        ]
+      ],
+      "gates_label": "最低门槛",
+      "gates": {
+        "reverse": [
+          "计分测试 ≥ {reverse_min_tests} 项",
+          "覆盖 {reverse_min_categories} 类行为",
+          "用 {reverse_dummy_controls} 个错误程序作对照"
+        ],
+        "forward": [
+          "仓库测试 ≥ {forward_min_tests} 项",
+          "原始实现通过率 ≥ {forward_pass_pct}%",
+          "规格说明 ≥ {forward_min_words} 词"
+        ]
+      },
+      "more": "查看质量要求和适用范围"
+    },
+    "quick": {
+      "kicker": "快速上手",
+      "title": "生成第一个任务",
+      "intro": "先跑通一个现成的 Forward/Python 示例。生成时要调用模型、构建容器，请留出几十分钟甚至更长的时间。",
+      "steps": [
+        [
+          "准备环境",
+          "一台 Linux/x86_64 机器，装好 Python 3.11+、Git、Docker（含 Compose）和 bubblewrap。",
+          "查看环境要求",
+          "1-prepare-the-machine"
+        ],
+        [
+          "接入模型",
+          "只要服务支持 Anthropic Messages 接口和工具调用就行，填上服务地址、模型名和 API key。",
+          "配置模型",
+          "3-configure-the-model"
+        ],
+        [
+          "生成并检查",
+          "运行这两条命令；成功的话，终端会打印任务路径和 `certified: true`。",
+          "看懂输出结果",
+          "inspect-your-first-task"
+        ]
+      ],
+      "cwd": "programgen-work/",
+      "printed": "运行成功后的输出"
+    },
+    "next": {
+      "kicker": "下一步",
+      "title": "把任务用起来",
+      "files": "配置文件与示例输入"
+    }
+  }
+}

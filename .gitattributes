@@ -1,0 +1,5 @@
+# Captured SSE fixtures end with the protocol's required empty event delimiter.
+tests/fixtures/*.sse -whitespace
+
+# Preserve exported task instructions byte for byte, including final blank lines.
+docs/previews/*/*.md whitespace=-blank-at-eof

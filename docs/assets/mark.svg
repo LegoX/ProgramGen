@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title description"><title id="title">ProgramGen — Twin modules</title><desc id="description">Two interlocking modules form a code symbol for reverse and forward task generation.</desc><defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3a6fd8"/><stop offset="1" stop-color="#1f4bad"/></linearGradient><linearGradient id="deep" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5522c"/><stop offset="1" stop-color="#a53c1a"/></linearGradient><linearGradient id="amber" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5522c"/><stop offset="1" stop-color="#a53c1a"/></linearGradient></defs><g transform="rotate(-8 88 111)"><rect x="26" y="36" width="126" height="152" rx="32" fill="url(#sky)"/>
+<path d="M108 71 74 149" fill="none" stroke="white" stroke-width="15" stroke-linecap="round"/>
+<path d="M48 57h33" stroke="white" stroke-width="3" opacity=".6" stroke-linecap="round"/></g>
+<g transform="rotate(8 171 151)"><rect x="104" y="71" width="126" height="152" rx="32" fill="url(#deep)"/>
+<path d="m149 116 35 31-35 31" fill="none" stroke="white" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="174" y="35" width="15" height="15" rx="4" fill="url(#amber)"/></svg>

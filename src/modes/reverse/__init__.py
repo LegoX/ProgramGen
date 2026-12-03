@@ -1,0 +1,1 @@
+"""Gold-binary task generation."""

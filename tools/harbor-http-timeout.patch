@@ -1,0 +1,10 @@
+--- harbor/environments/docker/harbor-docker-egress-control-sidecar/gost.yaml
++++ harbor/environments/docker/harbor-docker-egress-control-sidecar/gost.yaml
+@@ -11,6 +11,7 @@
+       type: red
+       metadata:
+         sniffing: true
++        readTimeout: 1h
+         sniffing.timeout: 5s
+         sniffing.fallback: true
+     listener:

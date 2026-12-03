@@ -1,0 +1,41 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+.venv/
+venv/
+env/
+build/
+dist/
+logs/
+*.log
+.env
+.env.*
+!.env.example
+/programgen.toml
+
+.programgen/
+tasks/
+output/
+!/tests/legacy/output/
+candidates.jsonl
+promoted.jsonl
+reports/
+acceptance-output/
+
+# Local credentials must never be committed.
+github-token.txt
+gh_tokens.txt
+.gh_tokens.txt.lock
+llm-api.txt
+
+# GitHub workflow files are maintained outside this public source tree.
+/.github/
+
+# Complete machine-specific configuration stays local.
+/configs/.local/

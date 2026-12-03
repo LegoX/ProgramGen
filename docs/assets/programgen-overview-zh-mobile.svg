@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="702" viewBox="0 0 360 702" role="img" aria-labelledby="title" lang="zh-CN">
+  <title id="title">同一个固定版本的真实仓库，可以生成 Reverse 任务，也可以生成 Forward 任务。两种任务都只让 agent 看到一部分材料，其余材料不公开，仅供评分。</title>
+  <!-- Mobile layout of the documentation homepage figure in tools/docs/home.py, home.css and home.json. -->
+  <style>
+    svg {
+      --ink: #17243b;
+      --muted: #5d6b80;
+      --line: #e3e8ef;
+      --surface: #fff;
+      --band: #f6f7f9;
+      --dot: #d3d9e2;
+      --hatch: #17243b;
+      --hatch-opacity: .045;
+      --divider: #cdd4df;
+      --reverse: #a53c1a;
+      --reverse-tint: #fdf0eb;
+      --forward: #1f4bad;
+      --forward-tint: #edf2fd;
+      fill: var(--ink);
+      font: 15.5px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --ink: #ebedf2;
+        --muted: #b5bdca;
+        --line: #303b4d;
+        --surface: #191f2b;
+        --band: #171b24;
+        --dot: #2a3344;
+        --hatch: #fff;
+        --hatch-opacity: .04;
+        --divider: #46536b;
+        --reverse: #f4a585;
+        --reverse-tint: #33201a;
+        --forward: #a8c7ff;
+        --forward-tint: #17253d;
+      }
+    }
+    .card { fill: var(--surface); stroke: var(--line); }
+    .rule { stroke: var(--line); }
+    .division { stroke: var(--divider); stroke-dasharray: 4 3; }
+    .heading { font-size: 16px; font-weight: 650; }
+    .note { fill: var(--muted); font-size: 14.5px; }
+    .label { fill: var(--muted); font-size: 14px; font-weight: 650; letter-spacing: .04em; }
+    .hidden-label { fill: var(--ink); }
+    .lock { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .reverse { --mode: var(--reverse); --tint: var(--reverse-tint); }
+    .forward { --mode: var(--forward); --tint: var(--forward-tint); }
+    .tag { fill: var(--tint); }
+    .tag-text { fill: var(--mode); font: 600 13px ui-monospace, Consolas, monospace; }
+  </style>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="var(--dot)"/>
+    </pattern>
+    <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="14" fill="var(--hatch)" opacity="var(--hatch-opacity)"/>
+    </pattern>
+    <clipPath id="reverse-clip"><rect x="14" y="182" width="332" height="244" rx="16"/></clipPath>
+    <clipPath id="forward-clip"><rect x="14" y="440" width="332" height="244" rx="16"/></clipPath>
+    <symbol id="commit" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3"/><path d="M3 12h6m6 0h6"/>
+    </symbol>
+    <symbol id="lock" viewBox="0 0 24 24">
+      <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </symbol>
+  </defs>
+  <rect x=".5" y=".5" width="359" height="701" rx="22" fill="var(--band)" stroke="var(--line)"/>
+  <rect x="1" y="1" width="358" height="700" rx="21" fill="url(#grid)"/>
+  <g>
+    <rect class="card" x="14.5" y="18.5" width="331" height="149" rx="16"/>
+    <use href="#commit" x="32" y="38" width="22" height="22" fill="none" stroke="var(--reverse)" stroke-width="2" stroke-linecap="round"/>
+    <text class="heading" x="65" y="44">真实仓库</text>
+    <text class="note" x="65" y="63">固定在某个 commit</text>
+    <path class="rule" d="M15 76H345M32 111H328M32 140H328"/>
+    <text x="32" y="100">能跑通的代码</text>
+    <text x="32" y="130">测试</text>
+    <text x="32" y="158">文档</text>
+  </g>
+  <g class="reverse" clip-path="url(#reverse-clip)">
+    <rect class="card" x="14.5" y="182.5" width="331" height="243" rx="16"/>
+    <rect x="15" y="329" width="330" height="97" fill="url(#hatch)"/>
+    <path class="rule" d="M15 232H345"/>
+    <path class="division" d="M15 329H345"/>
+    <rect class="tag" x="32" y="196" width="66" height="24" rx="6"/>
+    <text class="tag-text" x="41" y="212">reverse</text>
+    <text class="heading" x="109" y="213">观察行为，重写程序</text>
+    <text class="label" x="32" y="255">agent 可见</text>
+    <text x="32" y="284">使用文档</text>
+    <path class="rule" d="M32 294H328"/>
+    <text x="32" y="315">可以调用的黑盒参考程序</text>
+    <use class="lock" href="#lock" x="32" y="339" width="14" height="14"/>
+    <text class="label hidden-label" x="52" y="352">agent 不可见，仅供评分</text>
+    <text x="32" y="381">自动生成的行为测试</text>
+    <path class="rule" d="M32 391H328"/>
+    <text x="32" y="412">真正的可执行文件</text>
+  </g>
+  <g class="forward" clip-path="url(#forward-clip)">
+    <rect class="card" x="14.5" y="440.5" width="331" height="243" rx="16"/>
+    <rect x="15" y="587" width="330" height="97" fill="url(#hatch)"/>
+    <path class="rule" d="M15 490H345"/>
+    <path class="division" d="M15 587H345"/>
+    <rect class="tag" x="32" y="454" width="66" height="24" rx="6"/>
+    <text class="tag-text" x="41" y="470">forward</text>
+    <text class="heading" x="109" y="471">阅读规格，重建仓库</text>
+    <text class="label" x="32" y="513">agent 可见</text>
+    <text x="32" y="542">规格说明</text>
+    <path class="rule" d="M32 552H328"/>
+    <text x="32" y="573">项目骨架</text>
+    <use class="lock" href="#lock" x="32" y="597" width="14" height="14"/>
+    <text class="label hidden-label" x="52" y="610">agent 不可见，仅供评分</text>
+    <text x="32" y="639">仓库自带的测试</text>
+    <path class="rule" d="M32 649H328"/>
+    <text x="32" y="670">原始实现</text>
+  </g>
+</svg>

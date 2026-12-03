@@ -1,0 +1,36 @@
+version = "1.0"
+
+[task]
+name = "programgen-forward/pallets__itsdangerous.672971d"
+authors = []
+keywords = ["pgwob", "doc2repo", "from-scratch"]
+
+[metadata]
+repository = "pallets/itsdangerous"
+commit = "672971d66a2ef9f85151e53283113f33d642dabd"
+language = "python"
+category = "doc2repo"
+programgen_mode = "forward"
+artifact_contract_version = "programgen.forward-harbor.v6"
+renderer_schema_version = "programgen.forward-renderer.v4"
+runtime = "python"
+runtime_version = "3.10"
+pool = "standard"
+document_pool = "standard"
+test_pool = "standard"
+
+[verifier]
+timeout_sec = 3600.0
+environment_mode = "same"
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+gpus = 0
+allow_internet = false
+mcp_servers = []
