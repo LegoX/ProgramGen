@@ -85,8 +85,7 @@ Start with **Forward / Python**. You need Linux/x86_64, Python 3.11+, Git,
 Docker with Compose, bubblewrap with user namespaces, and a model service supporting **Anthropic
 Messages with tool calls**. Generation uses model calls and container builds.
 
-The repository and website currently require access permission. Use your GitHub
-access to clone the repository and the supplied login for the website. Install from source below.
+Install from source below.
 
 ### 1. Install and create a work directory
 

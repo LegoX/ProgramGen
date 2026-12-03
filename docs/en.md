@@ -106,7 +106,6 @@ from a real repository.
 <!-- section:your-first-task -->
 ## Your first task
 
-This preview currently requires GitHub repository access and the website login supplied to you.
 Install from source below, then choose a mode preset.
 
 Start with the fixed **Forward/Python** example below: prepare resources, configure
