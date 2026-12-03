@@ -8,7 +8,7 @@
 **让 agent 从零开发软件：规模化的环境构建**
 <!-- endgenerated:slogan -->
 
-[快速开始](#快速开始) · [任务示例](#任务示例) · [文档](https://programgen-public-docs.pages.dev/zh/) · [English](README.md)
+[论文](https://arxiv.org/abs/2612.03336) · [快速开始](#快速开始) · [任务示例](#任务示例) · [文档](https://programgen-public-docs.pages.dev/zh/) · [English](README.md)
 
 </div>
 
@@ -244,6 +244,23 @@ programgen produce
 - **Reverse：** 支持符合条件的 Linux/x86_64 原生可执行文件，通常来自 Go、Rust 或 C/C++。解释型入口和私有运行时包不能 promote。Docker 主机需支持 Landlock ABI 3+（启用 Landlock 的 Linux 6.2+）。
 - **Forward：** 提供 Python、Go、Rust、JavaScript、TypeScript、Java 和 C/C++ 适配。依赖、构建方式和测试方式仍需兼容；不保证任意仓库都能成功。
 - [配置与预算](docs/zh-CN.md#配置与预算) · [排障](docs/zh-CN.md#排障) · [参与贡献](CONTRIBUTING.md)。
+
+<!-- section:citation -->
+## 引用
+
+如果使用了 ProgramGen，请引用[我们的论文](https://arxiv.org/abs/2612.03336)：
+
+```bibtex
+@misc{xiong2026programgen,
+      title={ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents},
+      author={Conghao Xiong and Chaofan Tao and Jierun Chen and Yuxin Jiang and Ruoyu Wang and Sidi Yang and Xiao-Hui Li and Lifeng Shang and Hao Chen and Joseph J. Y. Sung and Haoli Bai and Irwin King},
+      year={2026},
+      eprint={2612.03336},
+      archivePrefix={arXiv},
+      primaryClass={cs.SE},
+      url={https://arxiv.org/abs/2612.03336},
+}
+```
 
 <!-- section:license -->
 ## 许可证

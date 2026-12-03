@@ -8,7 +8,7 @@
 **Scalable Environment Construction for Agents That Develop Software from Scratch**
 <!-- endgenerated:slogan -->
 
-[Get started](#quickstart) · [Example tasks](#example-tasks) · [Documentation](https://programgen-public-docs.pages.dev/) · [简体中文](README.zh-CN.md)
+[Paper](https://arxiv.org/abs/2612.03336) · [Get started](#quickstart) · [Example tasks](#example-tasks) · [Documentation](https://programgen-public-docs.pages.dev/) · [简体中文](README.zh-CN.md)
 
 </div>
 
@@ -249,6 +249,23 @@ The shared pipeline provides a starting point for **cross-language reconstructio
 - **Reverse:** supported Linux/x86_64 native executables, typically Go, Rust or C/C++. Interpreted entrypoints and private runtime bundles cannot be promoted. The Docker host needs Landlock ABI 3+ (Linux 6.2+ with Landlock enabled).
 - **Forward:** Python, Go, Rust, JavaScript, TypeScript, Java and C/C++ adapters. Dependencies and build/test workflows still need to be compatible; arbitrary repositories are not guaranteed.
 - [Configuration and budgets](docs/en.md#configuration-and-budgets) · [Troubleshooting](docs/en.md#troubleshooting) · [Contributing](CONTRIBUTING.md).
+
+<!-- section:citation -->
+## Citation
+
+If you use ProgramGen, please cite [our paper](https://arxiv.org/abs/2612.03336):
+
+```bibtex
+@misc{xiong2026programgen,
+      title={ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents},
+      author={Conghao Xiong and Chaofan Tao and Jierun Chen and Yuxin Jiang and Ruoyu Wang and Sidi Yang and Xiao-Hui Li and Lifeng Shang and Hao Chen and Joseph J. Y. Sung and Haoli Bai and Irwin King},
+      year={2026},
+      eprint={2612.03336},
+      archivePrefix={arXiv},
+      primaryClass={cs.SE},
+      url={https://arxiv.org/abs/2612.03336},
+}
+```
 
 <!-- section:license -->
 ## License
