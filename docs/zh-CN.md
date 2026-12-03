@@ -1,7 +1,7 @@
 # ProgramGen 用户指南
 
 <!-- generated:slogan -->
-**让 agent 完成长程编程任务：规模化的环境构建**
+**让 agent 从零开发软件：规模化的环境构建**
 <!-- endgenerated:slogan -->
 
 [English](en.md) · [项目概览](../README.zh-CN.md) · [网页文档](https://programgen-public-docs.pages.dev/zh/guide/)

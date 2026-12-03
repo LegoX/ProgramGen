@@ -5,7 +5,7 @@
 # ProgramGen
 
 <!-- generated:slogan -->
-**让 agent 完成长程编程任务：规模化的环境构建**
+**让 agent 从零开发软件：规模化的环境构建**
 <!-- endgenerated:slogan -->
 
 [论文](https://arxiv.org/abs/2612.03336) · [快速开始](#快速开始) · [任务示例](#任务示例) · [文档](https://programgen-public-docs.pages.dev/zh/) · [English](README.md)

@@ -325,7 +325,7 @@
     },
     "diagram_open": "展开流程图",
     "diagram_hint": "可左右滚动查看完整图示，文字不会缩小。",
-    "slogan": "让 agent 完成长程编程任务：规模化的环境构建",
+    "slogan": "让 agent 从零开发软件：规模化的环境构建",
     "examples": "查看真实任务",
     "handoff": "使用你生成的任务",
     "quality_link": "查看质量要求和适用范围",
@@ -350,8 +350,7 @@
       }
     ],
     "hero_keep": [
-      "长程编程任务",
-      "规模化的环境构建"
+      "从零开发软件"
     ],
     "visible_role": "Agent 可见",
     "private_role": "私有评分器 / 参考服务",
